@@ -1,0 +1,18 @@
+const express = require("express");
+const { supabase } = require("../supabase.js");
+
+const router = express.Router();
+
+router.get("/", async (_req, res) => {
+  const { data, error } = await supabase
+    .from("daily_ledger")
+    .select("*");
+
+  if (error) {
+    return res.status(500).json({ error: error.message });
+  }
+
+  res.json(data);
+});
+
+module.exports = router;
